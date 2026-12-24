@@ -3,208 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta
-    name="description"
-    content="Minha Estante: um catálogo pessoal de livros."
-  >
+  <meta name="description" content="Minha Estante: um catálogo pessoal de livros.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <title>Minha Estante</title>
 </head>
 <body>
   <header class="site-header" id="inicio">
-    <a class="site-brand" href="#inicio" aria-label="Minha Estante — início">
+    <a class="site-brand" href="index.html#inicio" aria-label="Minha Estante — início">
       <span class="site-brand__name">Minha Estante</span>
     </a>
-
     <nav class="main-navigation" aria-label="Navegação principal">
       <ul>
-        <li><a href="#inicio">Início</a></li>
-        <li><a href="#estante">Estante</a></li>
-        <li><a href="#generos">Gêneros</a></li>
-        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="index.html#inicio">Início</a></li>
+        <li><a href="estante.html">Estante</a></li>
+        <li><a href="index.html#generos">Gêneros</a></li>
+        <li><a href="index.html#catalogo">Catálogo</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <!-- ESTANTE -->
-    <section class="bookshelf-section" id="estante" aria-labelledby="bookshelf-title">
+    <section class="bookshelf-section" aria-labelledby="bookshelf-title">
       <header class="section-heading">
         <p class="section-eyebrow">Biblioteca particular</p>
-        <h1 id="bookshelf-title">Estante</h1>
-        <p>Minha coleção de livros.</p>
+        <h1 id="bookshelf-title">Minha coleção</h1>
+        <p>Uma biblioteca, muitas histórias.</p>
       </header>
 
-      <!--
-        Cada grupo representa uma divisão da estante.
-        Futuramente, o conteúdo de cada grupo poderá ser expandido.
-        Por enquanto, os grupos são apenas elementos visuais.
-      -->
-      <div class="bookshelf-groups">
-        <article class="bookshelf-group" aria-labelledby="group-1-title">
-          <header class="section-heading">
-            <h2 id="group-1-title">Grupo 1</h2>
-          </header>
-
-          <div class="bookshelf" role="img" aria-label="Estante ilustrativa do grupo 1">
-            <div class="bookshelf__shelf">
-              <span class="book-spine book-spine--one"></span>
-              <span class="book-spine book-spine--two"></span>
-              <span class="book-spine book-spine--three"></span>
-              <span class="book-spine book-spine--four"></span>
-              <span class="book-spine book-spine--five"></span>
-              <span class="book-spine book-spine--six"></span>
-              <span class="book-spine book-spine--seven"></span>
-              <span class="book-spine book-spine--eight"></span>
-              <span class="book-spine book-spine--nine"></span>
-              <span class="book-spine book-spine--ten"></span>
-            </div>
-          </div>
-        </article>
-
-        <article class="bookshelf-group" aria-labelledby="group-2-title">
-          <header class="section-heading">
-            <h2 id="group-2-title">Grupo 2</h2>
-          </header>
-
-          <div class="bookshelf" role="img" aria-label="Estante ilustrativa do grupo 2">
-            <div class="bookshelf__shelf">
-              <span class="book-spine book-spine--three"></span>
-              <span class="book-spine book-spine--five"></span>
-              <span class="book-spine book-spine--one"></span>
-              <span class="book-spine book-spine--eight"></span>
-              <span class="book-spine book-spine--four"></span>
-              <span class="book-spine book-spine--two"></span>
-              <span class="book-spine book-spine--six"></span>
-              <span class="book-spine book-spine--nine"></span>
-              <span class="book-spine book-spine--seven"></span>
-            </div>
-          </div>
-        </article>
-
-        <article class="bookshelf-group" aria-labelledby="group-3-title">
-          <header class="section-heading">
-            <h2 id="group-3-title">Grupo 3</h2>
-          </header>
-
-          <div class="bookshelf" role="img" aria-label="Estante ilustrativa do grupo 3">
-            <div class="bookshelf__shelf">
-              <span class="book-spine book-spine--four"></span>
-              <span class="book-spine book-spine--one"></span>
-              <span class="book-spine book-spine--seven"></span>
-              <span class="book-spine book-spine--three"></span>
-              <span class="book-spine book-spine--six"></span>
-              <span class="book-spine book-spine--ten"></span>
-              <span class="book-spine book-spine--two"></span>
-              <span class="book-spine book-spine--five"></span>
-              <span class="book-spine book-spine--eight"></span>
-              <span class="book-spine book-spine--nine"></span>
-            </div>
-          </div>
-        </article>
-
-        <article class="bookshelf-group" aria-labelledby="group-4-title">
-          <header class="section-heading">
-            <h2 id="group-4-title">Grupo 4</h2>
-          </header>
-
-          <div class="bookshelf" role="img" aria-label="Estante ilustrativa do grupo 4">
-            <div class="bookshelf__shelf">
-              <span class="book-spine book-spine--two"></span>
-              <span class="book-spine book-spine--six"></span>
-              <span class="book-spine book-spine--four"></span>
-              <span class="book-spine book-spine--nine"></span>
-              <span class="book-spine book-spine--one"></span>
-              <span class="book-spine book-spine--seven"></span>
-              <span class="book-spine book-spine--five"></span>
-              <span class="book-spine book-spine--three"></span>
-              <span class="book-spine book-spine--ten"></span>
-            </div>
-          </div>
-        </article>
+      <!-- Estante ilustrativa da página inicial. -->
+      <div class="bookshelf" role="img" aria-label="Estante ilustrativa com vários livros">
+        <div class="bookshelf__shelf">
+          <span class="book-spine book-spine--one"></span>
+          <span class="book-spine book-spine--two"></span>
+          <span class="book-spine book-spine--three"></span>
+          <span class="book-spine book-spine--four"></span>
+          <span class="book-spine book-spine--five"></span>
+          <span class="book-spine book-spine--six"></span>
+          <span class="book-spine book-spine--seven"></span>
+          <span class="book-spine book-spine--eight"></span>
+          <span class="book-spine book-spine--nine"></span>
+          <span class="book-spine book-spine--ten"></span>
+        </div>
+        <div class="bookshelf__shelf">
+          <span class="book-spine book-spine--three"></span>
+          <span class="book-spine book-spine--five"></span>
+          <span class="book-spine book-spine--one"></span>
+          <span class="book-spine book-spine--eight"></span>
+          <span class="book-spine book-spine--four"></span>
+          <span class="book-spine book-spine--two"></span>
+          <span class="book-spine book-spine--six"></span>
+          <span class="book-spine book-spine--nine"></span>
+          <span class="book-spine book-spine--seven"></span>
+        </div>
+        <div class="bookshelf__shelf">
+          <span class="book-spine book-spine--four"></span>
+          <span class="book-spine book-spine--one"></span>
+          <span class="book-spine book-spine--seven"></span>
+          <span class="book-spine book-spine--three"></span>
+          <span class="book-spine book-spine--six"></span>
+          <span class="book-spine book-spine--ten"></span>
+          <span class="book-spine book-spine--two"></span>
+          <span class="book-spine book-spine--five"></span>
+          <span class="book-spine book-spine--eight"></span>
+          <span class="book-spine book-spine--nine"></span>
+        </div>
       </div>
     </section>
 
-    <!-- GÊNEROS -->
     <section class="genres-section" id="generos" aria-labelledby="genres-title">
       <header class="section-heading">
         <p class="section-eyebrow">Explore a coleção</p>
         <h2 id="genres-title">Gêneros e subgêneros</h2>
       </header>
-
       <!-- Categorias genéricas, ainda sem filtros ou ações. -->
       <div class="genre-list">
         <article class="genre">
           <h3>Gênero 1</h3>
-          <ul>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-          </ul>
+          <ul><li>Subgênero</li><li>Subgênero</li><li>Subgênero</li></ul>
         </article>
-
         <article class="genre">
           <h3>Gênero 2</h3>
-          <ul>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-          </ul>
+          <ul><li>Subgênero</li><li>Subgênero</li><li>Subgênero</li></ul>
         </article>
-
         <article class="genre">
           <h3>Gênero 3</h3>
-          <ul>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-          </ul>
+          <ul><li>Subgênero</li><li>Subgênero</li><li>Subgênero</li></ul>
         </article>
-
         <article class="genre">
           <h3>Gênero 4</h3>
-          <ul>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-          </ul>
+          <ul><li>Subgênero</li><li>Subgênero</li><li>Subgênero</li></ul>
         </article>
-
         <article class="genre">
           <h3>Gênero 5</h3>
-          <ul>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-            <li>Subgênero</li>
-          </ul>
+          <ul><li>Subgênero</li><li>Subgênero</li><li>Subgênero</li></ul>
         </article>
       </div>
     </section>
 
-    <!-- CATÁLOGO -->
     <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
       <header class="section-heading">
         <p class="section-eyebrow">Acervo completo</p>
         <h2 id="catalog-title">Catálogo</h2>
         <p>Encontre um título, autor ou assunto.</p>
       </header>
-
       <!-- Campo visual; a pesquisa será implementada em uma etapa posterior. -->
       <div class="catalog-search" role="search">
         <label for="catalog-search-input">Buscar no catálogo</label>
         <div class="catalog-search__field">
-          <input
-            id="catalog-search-input"
-            name="q"
-            type="search"
-            placeholder="Digite o título, autor ou assunto..."
-          >
+          <input id="catalog-search-input" name="q" type="search" placeholder="Digite o título, autor ou assunto...">
           <button type="button">Buscar</button>
         </div>
       </div>
