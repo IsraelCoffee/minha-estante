@@ -20,6 +20,7 @@
         <li><a href="index.html#inicio">Início</a></li>
         <li><a href="estante.html">Estante</a></li>
         <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="entrar.html" data-auth-link>Entrar</a></li>
       </ul>
     </nav>
   </header>
@@ -80,18 +81,21 @@
       </header>
 
       <!-- Campo visual; a pesquisa será implementada em uma etapa posterior. -->
-      <div class="catalog-search" role="search">
-        <label for="catalog-search-input">Buscar no catálogo</label>
+      <form class="catalog-search" id="home-search-form" role="search">
+        <label for="home-search-input">Buscar no catálogo</label>
         <div class="catalog-search__field">
-          <input
-            id="catalog-search-input"
-            name="q"
-            type="search"
-            placeholder="Digite o título, autor ou assunto..."
-          >
-          <button type="button">Buscar</button>
+          <input id="home-search-input" name="q" type="search" placeholder="Digite o título, autor ou assunto...">
+          <button type="submit">Buscar</button>
         </div>
-      </div>
+      </form>
+    </section>
+
+    <section class="home-library-overview" aria-labelledby="home-library-title">
+      <p class="section-eyebrow">Seu acervo</p>
+      <h2 id="home-library-title">Uma coleção em constante construção</h2>
+      <p class="home-library-count"><strong id="home-book-count">—</strong> livros no catálogo</p>
+      <p id="home-library-message" class="home-library-message">Entre para consultar sua coleção e explorar os livros.</p>
+      <a class="primary-button home-library-link" href="estante.html">Acessar minha estante</a>
     </section>
 
   </main>
@@ -99,5 +103,9 @@
   <footer class="site-footer">
     <p>Minha Estante — catálogo pessoal de livros.</p>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/index.js" defer></script>
 </body>
 </html>
