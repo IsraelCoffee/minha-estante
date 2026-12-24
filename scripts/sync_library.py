@@ -27,6 +27,7 @@ TEXT_FIELDS = {
 INTEGER_FIELDS = {"id_excel", "ano_publicacao", "edicao", "numero_paginas"}
 EXPECTED_FIELDS = TEXT_FIELDS | INTEGER_FIELDS
 BATCH_SIZE = 100
+COVER_BASE_URL = "https://raw.githubusercontent.com/IsraelCoffee/acervo-minha-estante/main/livros"
 
 
 def now_iso() -> str:
@@ -134,6 +135,11 @@ def read_workbook(path: Path, owner_id: str) -> list[dict[str, Any]]:
                 raise ValueError(
                     f"Título vazio na linha {excel_row} (id_excel={book_id})."
                 )
+
+            # Store covers in the separate public image repository and expose them
+            # through the existing public-view field used by the website.
+            if not record["capa_url"]:
+                record["capa_url"] = f"{COVER_BASE_URL}/{book_id:03d}/capa.webp"
 
             record["owner_id"] = owner_id
             record["synced_at"] = now_iso()
