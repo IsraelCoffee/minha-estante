@@ -2,8 +2,14 @@
   "use strict";
 
   const client = window.appSupabase;
-  const fields = "titulo,subtitulo,autor,editora,ano_publicacao,edicao,isbn,genero,subgenero,idioma,idioma_original,status_leitura,numero_paginas,pais_autor,capa_url";
+  const fields = "id_excel,titulo,subtitulo,autor,editora,ano_publicacao,edicao,isbn,genero,subgenero,idioma,idioma_original,status_leitura,numero_paginas,pais_autor,capa_url";
   const byId = (id) => document.getElementById(id);
+
+  function coverUrl(book) {
+    const id = Number(book.id_excel);
+    if (!Number.isInteger(id) || id < 1 || id > 38) return null;
+    return `https://raw.githubusercontent.com/IsraelCoffee/acervo-minha-estante/main/livros/${String(id).padStart(3, "0")}/capa.webp`;
+  }
 
   function safeImageUrl(value) {
     if (!value) return null;
@@ -58,7 +64,7 @@
 
     const cover = document.createElement("div");
     cover.className = "catalog-book__cover";
-    const imageUrl = safeImageUrl(book.capa_url);
+    const imageUrl = safeImageUrl(book.capa_url) || safeImageUrl(coverUrl(book));
     if (imageUrl) {
       const image = document.createElement("img");
       image.src = imageUrl;
