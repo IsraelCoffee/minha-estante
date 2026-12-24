@@ -248,6 +248,8 @@ def main() -> int:
         print("Lendo a tabela estruturada tblBiblioteca...")
         rows = read_workbook(workbook_path, owner_id)
         print(f"Planilha validada: {len(rows)} livros encontrados.")
+        covers_with_url = sum(bool(row["capa_url"]) for row in rows)
+        print(f"URLs de capas atribuídas: {covers_with_url}/{len(rows)}")
 
         total_books = upsert_books(rows, api_url, api_key)
         write_sync_log(
