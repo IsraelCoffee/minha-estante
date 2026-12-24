@@ -85,7 +85,6 @@
       ["Situação de leitura", book.status_leitura],
       ["Número de páginas", book.numero_paginas],
       ["País do autor", book.pais_autor],
-      ["Observações", book.observacoes]
     ];
 
     byId("book-dialog-title").textContent = book.titulo || "Detalhes do livro";
@@ -141,7 +140,7 @@
         let filtered = books.filter((book) => {
           const searchable = [
             book.titulo, book.subtitulo, book.autor, book.editora,
-            book.isbn, book.genero, book.subgenero, book.observacoes
+            book.isbn, book.genero, book.subgenero
           ].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
 
           return (!query || searchable.includes(query))
