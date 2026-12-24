@@ -21,10 +21,7 @@
     return allowed.has(path) ? candidate : "estante.html";
   }
 
-  async function updateAuthLinks() {
-    const { data, error } = await client.auth.getSession();
-    const signedIn = !error && Boolean(data.session);
-
+  function renderAuthLinks(signedIn) {
     document.querySelectorAll("[data-auth-link]").forEach((link) => {
       if (signedIn) {
         link.textContent = "Sair";
@@ -42,6 +39,11 @@
         link.onclick = null;
       }
     });
+  }
+
+  async function updateAuthLinks() {
+    const { data, error } = await client.auth.getSession();
+    renderAuthLinks(!error && Boolean(data.session));
   }
 
   window.requireLibrarySession = async function requireLibrarySession() {
@@ -171,6 +173,8 @@
   document.addEventListener("DOMContentLoaded", () => {
     updateAuthLinks();
     setupLoginPage();
-    client.auth.onAuthStateChange(() => updateAuthLinks());
+    client.auth.onAuthStateChange((_event, session) => {
+      renderAuthLinks(Boolean(session));
+    });
   });
 })();
