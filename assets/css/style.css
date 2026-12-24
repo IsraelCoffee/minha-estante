@@ -1,0 +1,556 @@
+/* ========================================
+   MINHA ESTANTE
+   Identidade: medieval minimalista
+   ======================================== */
+
+:root {
+  /* Cores do design */
+  --color-parchment: #EDE5D3;
+  --color-charcoal: #292820;
+  --color-bronze: #967B50;
+
+  /* Cores tipográficas */
+  --text-primary: #292820;
+  --text-on-dark: #F5EFDF;
+  --text-secondary: #756C5E;
+
+  /* Tipografia */
+  --font-title: "Cinzel", Georgia, serif;
+  --font-subtitle: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-interface: "Inter", Arial, sans-serif;
+
+  --content-width: 1160px;
+}
+
+/* Reset e configurações gerais */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-parchment);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 4px;
+}
+
+/* Cabeçalho */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 82px;
+  padding: 1rem clamp(1.25rem, 6vw, 5.5rem);
+  background-color: var(--color-charcoal);
+  border-bottom: 3px solid var(--color-bronze);
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-on-dark);
+}
+
+.site-brand__name {
+  font-family: var(--font-title);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.main-navigation ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-navigation a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--text-on-dark);
+  font-family: var(--font-interface);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 180ms ease;
+}
+
+.main-navigation a:hover {
+  color: var(--color-bronze);
+}
+
+/* Estrutura principal */
+
+main {
+  width: min(var(--content-width), calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.bookshelf-section,
+.genres-section,
+.catalog-section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.section-heading {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.section-eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--text-secondary);
+  font-family: var(--font-subtitle);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-title);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section-heading h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: 0.035em;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.45rem, 3.5vw, 2.15rem);
+  letter-spacing: 0.025em;
+}
+
+.section-heading > p:last-child {
+  margin: 0.75rem 0 0;
+  color: var(--text-secondary);
+  font-family: var(--font-subtitle);
+  font-size: 1.35rem;
+}
+
+/* Estante ilustrativa */
+
+.bookshelf {
+  display: grid;
+  gap: 1.35rem;
+  width: min(900px, 100%);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+  border: 7px solid var(--color-bronze);
+  box-shadow: 0 14px 30px rgba(41, 40, 32, 0.16);
+}
+
+.bookshelf__shelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(3px, 0.8vw, 9px);
+  min-height: 155px;
+  padding: 1rem 0.5rem 0;
+  border-bottom: 12px solid var(--color-bronze);
+  box-shadow: 0 5px 0 rgba(41, 40, 32, 0.5);
+}
+
+.book-spine {
+  position: relative;
+  display: block;
+  flex: 1 1 7%;
+  max-width: 64px;
+  min-width: 12px;
+  border: 1px solid rgba(245, 239, 223, 0.25);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  box-shadow: inset 4px 0 5px rgba(41, 40, 32, 0.16);
+}
+
+.book-spine::before,
+.book-spine::after {
+  position: absolute;
+  right: 12%;
+  left: 12%;
+  height: 4px;
+  content: "";
+  border-top: 1px solid rgba(245, 239, 223, 0.55);
+  border-bottom: 1px solid rgba(245, 239, 223, 0.35);
+}
+
+.book-spine::before {
+  top: 12%;
+}
+
+.book-spine::after {
+  bottom: 12%;
+}
+
+/* Alturas e variações das lombadas */
+
+.book-spine--one {
+  height: 112px;
+  background-color: var(--color-bronze);
+}
+
+.book-spine--two {
+  height: 132px;
+  background-color: var(--color-parchment);
+  border-color: rgba(41, 40, 32, 0.25);
+}
+
+.book-spine--three {
+  height: 124px;
+  background-color: var(--color-bronze);
+}
+
+.book-spine--four {
+  height: 142px;
+  background-color: var(--color-parchment);
+  border-color: rgba(41, 40, 32, 0.25);
+}
+
+.book-spine--five {
+  height: 105px;
+  background-color: var(--color-bronze);
+}
+
+.book-spine--six {
+  height: 136px;
+  background-color: var(--color-parchment);
+  border-color: rgba(41, 40, 32, 0.25);
+}
+
+.book-spine--seven {
+  height: 118px;
+  background-color: var(--color-bronze);
+}
+
+.book-spine--eight {
+  height: 146px;
+  background-color: var(--color-parchment);
+  border-color: rgba(41, 40, 32, 0.25);
+}
+
+.book-spine--nine {
+  height: 110px;
+  background-color: var(--color-bronze);
+}
+
+.book-spine--ten {
+  height: 128px;
+  background-color: var(--color-parchment);
+  border-color: rgba(41, 40, 32, 0.25);
+}
+
+/* Gêneros e subgêneros */
+
+.genres-section {
+  border-top: 1px solid rgba(150, 123, 80, 0.55);
+}
+
+.genre-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.genre {
+  min-width: 0;
+  padding: 1.35rem 1.15rem;
+  background-color: var(--color-charcoal);
+  border-top: 3px solid var(--color-bronze);
+  color: var(--text-on-dark);
+}
+
+.genre h3 {
+  margin: 0 0 0.85rem;
+  color: var(--text-on-dark);
+  font-family: var(--font-subtitle);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.genre ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genre li {
+  position: relative;
+  padding-left: 0.9rem;
+  color: var(--text-on-dark);
+  font-size: 0.85rem;
+}
+
+.genre li::before {
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  content: "";
+  background-color: var(--color-bronze);
+  border-radius: 50%;
+}
+
+/* Catálogo e campo de busca */
+
+.catalog-section {
+  border-top: 1px solid rgba(150, 123, 80, 0.55);
+}
+
+.catalog-search {
+  width: min(680px, 100%);
+  margin-inline: auto;
+}
+
+.catalog-search label {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: var(--text-secondary);
+  font-family: var(--font-interface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.catalog-search__field {
+  display: flex;
+  min-height: 54px;
+  border: 1px solid var(--color-bronze);
+  background-color: var(--color-parchment);
+}
+
+.catalog-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  color: var(--text-primary);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font-family: var(--font-interface);
+  font-size: 0.9rem;
+}
+
+.catalog-search input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.catalog-search input:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: -3px;
+}
+
+.catalog-search button {
+  min-width: 112px;
+  padding: 0.75rem 1.25rem;
+  color: var(--text-on-dark);
+  background-color: var(--color-charcoal);
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-interface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.catalog-search button:hover {
+  color: var(--text-on-dark);
+  background-color: var(--color-bronze);
+}
+
+/* Rodapé */
+
+.site-footer {
+  padding: 1.5rem;
+  color: var(--text-on-dark);
+  background-color: var(--color-charcoal);
+  border-top: 3px solid var(--color-bronze);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-family: var(--font-subtitle);
+  font-size: 1.1rem;
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+  .genre-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bookshelf__shelf {
+    min-height: 130px;
+  }
+
+  .book-spine--one { height: 94px; }
+  .book-spine--two { height: 108px; }
+  .book-spine--three { height: 101px; }
+  .book-spine--four { height: 116px; }
+  .book-spine--five { height: 88px; }
+  .book-spine--six { height: 111px; }
+  .book-spine--seven { height: 97px; }
+  .book-spine--eight { height: 119px; }
+  .book-spine--nine { height: 90px; }
+  .book-spine--ten { height: 105px; }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.1rem 1rem;
+  }
+
+  .main-navigation ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 1.2rem;
+  }
+
+  .main-navigation a {
+    font-size: 0.7rem;
+  }
+
+  main {
+    width: min(100% - 2rem, var(--content-width));
+  }
+
+  .bookshelf-section,
+  .genres-section,
+  .catalog-section {
+    padding-block: 3.25rem;
+  }
+
+  .bookshelf {
+    gap: 0.8rem;
+    padding: 0.75rem;
+    border-width: 5px;
+  }
+
+  .bookshelf__shelf {
+    min-height: 105px;
+    gap: 3px;
+    padding-inline: 0.15rem;
+    border-bottom-width: 9px;
+  }
+
+  .book-spine {
+    min-width: 8px;
+    border-radius: 3px 3px 0 0;
+  }
+
+  .book-spine--one { height: 76px; }
+  .book-spine--two { height: 88px; }
+  .book-spine--three { height: 82px; }
+  .book-spine--four { height: 95px; }
+  .book-spine--five { height: 72px; }
+  .book-spine--six { height: 90px; }
+  .book-spine--seven { height: 79px; }
+  .book-spine--eight { height: 97px; }
+  .book-spine--nine { height: 74px; }
+  .book-spine--ten { height: 85px; }
+
+  .genre-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .genre {
+    padding: 1rem 0.85rem;
+  }
+
+  .genre h3 {
+    font-size: 1.3rem;
+  }
+
+  .genre li {
+    font-size: 0.78rem;
+  }
+
+  .catalog-search__field {
+    flex-direction: column;
+    border: 0;
+    gap: 0.65rem;
+  }
+
+  .catalog-search input {
+    min-height: 52px;
+    border: 1px solid var(--color-bronze);
+  }
+
+  .catalog-search button {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 380px) {
+  .genre-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
