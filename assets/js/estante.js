@@ -41,11 +41,8 @@
     const container = byId("bookshelf-groups");
 
     try {
-      const session = await window.requireLibrarySession();
-      if (!session) return;
-
       const { data, error } = await client
-        .from("livros")
+        .from("livros_publicos")
         .select("*")
         .order("genero", { ascending: true })
         .order("titulo", { ascending: true });
