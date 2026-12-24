@@ -3,16 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta
-    name="description"
-    content="Explore os grupos da estante da Minha Estante."
-  >
+  <meta name="description" content="Explore sua coleção organizada por gênero na Minha Estante.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <title>Estante | Minha Estante</title>
 </head>
@@ -21,112 +15,51 @@
     <a class="site-brand" href="index.html#inicio" aria-label="Minha Estante — início">
       <span class="site-brand__name">Minha Estante</span>
     </a>
-
     <nav class="main-navigation" aria-label="Navegação principal">
       <ul>
         <li><a href="index.html#inicio">Início</a></li>
         <li><a href="estante.html" aria-current="page">Estante</a></li>
         <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="entrar.html" data-auth-link>Entrar</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
-    <section class="bookshelf-section" aria-labelledby="bookshelf-title">
+  <main class="shelf-page">
+    <section aria-labelledby="shelf-title">
       <header class="section-heading">
         <p class="section-eyebrow">Biblioteca particular</p>
-        <h1 id="bookshelf-title">Estante</h1>
-        <p>Minha coleção organizada em grupos.</p>
+        <h1 id="shelf-title">Minha estante</h1>
+        <p>Os livros organizados por gênero.</p>
       </header>
 
-      <!--
-        Os grupos são apenas estruturas visuais nesta etapa.
-        Futuramente, poderão ser expandidos sem sair desta página.
-      -->
-      <div class="bookshelf-groups">
-        <article class="bookshelf-group" aria-labelledby="group-1-title">
-          <header class="section-heading">
-            <h2 id="group-1-title">Grupo 1</h2>
-          </header>
-          <div class="bookshelf" role="img" aria-label="Estante ilustrativa do grupo 1">
-            <div class="bookshelf__shelf">
-  <span class="book-spine book-spine--one"></span>
-  <span class="book-spine book-spine--two"></span>
-  <span class="book-spine book-spine--three"></span>
-  <span class="book-spine book-spine--four"></span>
-  <span class="book-spine book-spine--five"></span>
-  <span class="book-spine book-spine--six"></span>
-  <span class="book-spine book-spine--seven"></span>
-  <span class="book-spine book-spine--eight"></span>
-  <span class="book-spine book-spine--nine"></span>
-  <span class="book-spine book-spine--ten"></span>
-</div>
-          </div>
-        </article>
-
-        <article class="bookshelf-group" aria-labelledby="group-2-title">
-          <header class="section-heading">
-            <h2 id="group-2-title">Grupo 2</h2>
-          </header>
-          <div class="bookshelf" role="img" aria-label="Estante ilustrativa do grupo 2">
-            <div class="bookshelf__shelf">
-  <span class="book-spine book-spine--three"></span>
-  <span class="book-spine book-spine--five"></span>
-  <span class="book-spine book-spine--one"></span>
-  <span class="book-spine book-spine--eight"></span>
-  <span class="book-spine book-spine--four"></span>
-  <span class="book-spine book-spine--two"></span>
-  <span class="book-spine book-spine--six"></span>
-  <span class="book-spine book-spine--nine"></span>
-  <span class="book-spine book-spine--seven"></span>
-</div>
-          </div>
-        </article>
-
-        <article class="bookshelf-group" aria-labelledby="group-3-title">
-          <header class="section-heading">
-            <h2 id="group-3-title">Grupo 3</h2>
-          </header>
-          <div class="bookshelf" role="img" aria-label="Estante ilustrativa do grupo 3">
-            <div class="bookshelf__shelf">
-  <span class="book-spine book-spine--four"></span>
-  <span class="book-spine book-spine--one"></span>
-  <span class="book-spine book-spine--seven"></span>
-  <span class="book-spine book-spine--three"></span>
-  <span class="book-spine book-spine--six"></span>
-  <span class="book-spine book-spine--ten"></span>
-  <span class="book-spine book-spine--two"></span>
-  <span class="book-spine book-spine--five"></span>
-  <span class="book-spine book-spine--eight"></span>
-  <span class="book-spine book-spine--nine"></span>
-</div>
-          </div>
-        </article>
-
-        <article class="bookshelf-group" aria-labelledby="group-4-title">
-          <header class="section-heading">
-            <h2 id="group-4-title">Grupo 4</h2>
-          </header>
-          <div class="bookshelf" role="img" aria-label="Estante ilustrativa do grupo 4">
-            <div class="bookshelf__shelf">
-  <span class="book-spine book-spine--two"></span>
-  <span class="book-spine book-spine--six"></span>
-  <span class="book-spine book-spine--four"></span>
-  <span class="book-spine book-spine--nine"></span>
-  <span class="book-spine book-spine--one"></span>
-  <span class="book-spine book-spine--seven"></span>
-  <span class="book-spine book-spine--five"></span>
-  <span class="book-spine book-spine--three"></span>
-  <span class="book-spine book-spine--ten"></span>
-</div>
-          </div>
-        </article>
+      <div id="shelf-status" class="feedback-message" role="status" aria-live="polite">
+        Carregando sua estante...
       </div>
+      <div id="bookshelf-groups" class="bookshelf-groups"></div>
     </section>
   </main>
+
+  <dialog id="shelf-book-dialog" class="book-dialog">
+    <div class="book-dialog__content">
+      <form method="dialog">
+        <button class="book-dialog__close" aria-label="Fechar detalhes">×</button>
+      </form>
+      <p class="section-eyebrow">Da sua coleção</p>
+      <h2 id="shelf-dialog-title"></h2>
+      <p id="shelf-dialog-author" class="book-dialog__author"></p>
+      <p id="shelf-dialog-metadata" class="book-dialog__metadata"></p>
+      <p id="shelf-dialog-notes" class="book-dialog__notes"></p>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <p>Minha Estante — catálogo pessoal de livros.</p>
   </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/auth.js" defer></script>
+  <script src="assets/js/estante.js" defer></script>
 </body>
 </html>
