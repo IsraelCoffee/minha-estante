@@ -2,13 +2,54 @@
   "use strict";
 
   const client = window.appSupabase;
-  const fields = "id_excel,titulo,subtitulo,autor,editora,ano_publicacao,edicao,isbn,genero,subgenero,idioma,idioma_original,status_leitura,numero_paginas,pais_autor,capa_url";
+  const fields = "titulo,subtitulo,autor,editora,ano_publicacao,edicao,isbn,genero,subgenero,idioma,idioma_original,status_leitura,numero_paginas,pais_autor,capa_url";
   const byId = (id) => document.getElementById(id);
 
+  const coverIdsByIsbn = {
+    "9788535232769": "001",
+    "9788578601843": "002",
+    "9788576845058": "003",
+    "9786501170220": "004",
+    "9788593751257": "005",
+    "9786584784048": "006",
+    "9786586041460": "007",
+    "9786555665550": "008",
+    "9786587518435": "009",
+    "9786550971298": "010",
+    "9786559575114": "011",
+    "9788539007431": "012",
+    "9788522127917": "013",
+    "9788597024531": "014",
+    "9786550477073": "015",
+    "9786598327804": "016",
+    "9788535218664": "017",
+    "9788593751462": "018",
+    "9786587138572": "019",
+    "9788552101291": "020",
+    "9788534612555": "021",
+    "9788563137272": "022",
+    "9788595070073": "023",
+    "9786586618679": "024",
+    "9786587518503": "025",
+    "9788562409974": "026",
+    "9788595070622": "027",
+    "9788535909524": "028",
+    "9788595071858": "029",
+    "9788571440142": "030",
+    "9788546207336": "031",
+    "9788581190761": "032",
+    "9788582305218": "033",
+    "9786554700009": "034",
+    "9786554700016": "035",
+    "9786554700078": "036",
+    "9788577801657": "037",
+    "9788502175396": "038"
+  };
+
   function coverUrl(book) {
-    const id = Number(book.id_excel);
-    if (!Number.isInteger(id) || id < 1 || id > 38) return null;
-    return `https://raw.githubusercontent.com/IsraelCoffee/acervo-minha-estante/main/livros/${String(id).padStart(3, "0")}/capa.webp`;
+    const isbn = String(book.isbn || "").replace(/\\D/g, "");
+    const id = coverIdsByIsbn[isbn];
+    return id ? `https://raw.githubusercontent.com/IsraelCoffee/acervo-minha-estante/main/livros/${id}/capa.webp` : null;
   }
 
   function safeImageUrl(value) {
@@ -64,7 +105,7 @@
 
     const cover = document.createElement("div");
     cover.className = "catalog-book__cover";
-    const imageUrl = safeImageUrl(book.capa_url) || safeImageUrl(coverUrl(book));
+    const imageUrl = safeImageUrl(coverUrl(book)) || safeImageUrl(book.capa_url);
     if (imageUrl) {
       const image = document.createElement("img");
       image.src = imageUrl;
