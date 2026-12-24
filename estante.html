@@ -3,57 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore sua coleção organizada por gênero na Minha Estante.">
+  <meta name="theme-color" content="#292820">
+  <meta name="description" content="Explore sua coleção de livros, organizada por gênero, na Minha Estante.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <title>Estante | Minha Estante</title>
+  <title>Estante — Minha Estante</title>
 </head>
 <body>
   <header class="site-header" id="inicio">
     <a class="site-brand" href="index.html#inicio" aria-label="Minha Estante — início">
+      <span class="site-brand__mark" aria-hidden="true">M</span>
       <span class="site-brand__name">Minha Estante</span>
     </a>
     <nav class="main-navigation" aria-label="Navegação principal">
-      <ul>
-        <li><a href="index.html#inicio">Início</a></li>
-        <li><a href="estante.html" aria-current="page">Estante</a></li>
-        <li><a href="catalogo.html">Catálogo</a></li>
-      </ul>
+      <a href="index.html">Início</a>
+      <a href="estante.html" aria-current="page">Estante</a>
+      <a href="catalogo.html">Catálogo</a>
     </nav>
   </header>
 
-  <main class="shelf-page">
+  <main class="interior-page shelf-page">
     <section aria-labelledby="shelf-title">
-      <header class="section-heading">
+      <header class="page-heading">
         <p class="section-eyebrow">Biblioteca particular</p>
-        <h1 id="shelf-title">Minha estante</h1>
-        <p>Os livros organizados por gênero.</p>
+        <h1 id="shelf-title">A estante</h1>
+        <span class="ornamental-rule" aria-hidden="true"><span>✦</span></span>
+        <p>Os livros reunidos por gênero, como em uma biblioteca de verdade.</p>
       </header>
-
-      <div id="shelf-status" class="feedback-message" role="status" aria-live="polite">
-        Carregando sua estante...
-      </div>
+      <div id="shelf-status" class="feedback-message" role="status" aria-live="polite">Organizando sua estante...</div>
       <div id="bookshelf-groups" class="bookshelf-groups"></div>
     </section>
   </main>
 
   <dialog id="shelf-book-dialog" class="book-dialog">
     <div class="book-dialog__content">
-      <form method="dialog">
-        <button class="book-dialog__close" aria-label="Fechar detalhes">×</button>
-      </form>
+      <form method="dialog"><button class="book-dialog__close" aria-label="Fechar detalhes">×</button></form>
       <p class="section-eyebrow">Da sua coleção</p>
       <h2 id="shelf-dialog-title"></h2>
       <p id="shelf-dialog-author" class="book-dialog__author"></p>
-      <p id="shelf-dialog-metadata" class="book-dialog__metadata"></p>
-      <p id="shelf-dialog-notes" class="book-dialog__notes"></p>
+      <div id="shelf-dialog-fields" class="book-dialog__fields"></div>
     </div>
   </dialog>
 
   <footer class="site-footer">
-    <p>Minha Estante — catálogo pessoal de livros.</p>
+    <div class="site-footer__inner">
+      <div><a class="site-footer__brand" href="index.html">Minha Estante</a><p>Uma biblioteca, muitas histórias.</p></div>
+      <nav class="footer-navigation" aria-label="Navegação do rodapé"><a href="index.html">Início</a><a href="estante.html">Estante</a><a href="catalogo.html">Catálogo</a></nav>
+      <span class="site-footer__ornament" aria-hidden="true">✦</span>
+    </div>
+    <div class="site-footer__bottom">Minha Estante <span>·</span> Biblioteca particular</div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

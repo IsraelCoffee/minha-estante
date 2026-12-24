@@ -3,86 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Consulte e explore os livros da Minha Estante.">
+  <meta name="theme-color" content="#292820">
+  <meta name="description" content="Consulte, pesquise e explore os livros da Minha Estante.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <title>Catálogo | Minha Estante</title>
+  <title>Catálogo — Minha Estante</title>
 </head>
 <body>
   <header class="site-header" id="inicio">
     <a class="site-brand" href="index.html#inicio" aria-label="Minha Estante — início">
+      <span class="site-brand__mark" aria-hidden="true">M</span>
       <span class="site-brand__name">Minha Estante</span>
     </a>
     <nav class="main-navigation" aria-label="Navegação principal">
-      <ul>
-        <li><a href="index.html#inicio">Início</a></li>
-        <li><a href="estante.html">Estante</a></li>
-        <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
-      </ul>
+      <a href="index.html">Início</a>
+      <a href="estante.html">Estante</a>
+      <a href="catalogo.html" aria-current="page">Catálogo</a>
     </nav>
   </header>
 
-  <main class="catalog-page">
+  <main class="interior-page catalog-page">
     <section aria-labelledby="catalog-title">
-      <header class="section-heading">
-        <p class="section-eyebrow">Acervo completo</p>
+      <header class="page-heading">
+        <p class="section-eyebrow">Pesquisa bibliográfica</p>
         <h1 id="catalog-title">Catálogo</h1>
-        <p>Pesquise e explore os livros da minha biblioteca.</p>
+        <span class="ornamental-rule" aria-hidden="true"><span>✦</span></span>
+        <p>Encontre um livro pelo título, autor, editora ou assunto.</p>
       </header>
 
-      <div id="catalog-status" class="feedback-message" role="status" aria-live="polite">
-        Carregando sua biblioteca...
-      </div>
+      <div id="catalog-status" class="feedback-message" role="status" aria-live="polite">Consultando sua biblioteca...</div>
 
-      <section class="catalog-toolbar" aria-label="Pesquisa e filtros do catálogo">
-        <div class="catalog-search">
-          <label for="search-books">Buscar por título, autor ou assunto</label>
-          <input id="search-books" type="search" placeholder="Digite sua busca..." autocomplete="off">
+      <section class="catalog-panel" aria-label="Pesquisa e filtros do catálogo">
+        <div class="catalog-search-field">
+          <label for="search-books">Buscar na coleção</label>
+          <div class="search-input-wrap"><span aria-hidden="true">⌕</span><input id="search-books" type="search" placeholder="Digite um título, autor ou assunto..." autocomplete="off"></div>
         </div>
-
         <div class="catalog-filter-control">
           <label for="filter-genre">Gênero</label>
-          <select id="filter-genre">
-            <option value="">Todos os gêneros</option>
-          </select>
+          <select id="filter-genre"><option value="">Todos os gêneros</option></select>
         </div>
-
         <div class="catalog-filter-control">
-          <label for="filter-status">Situação de leitura</label>
-          <select id="filter-status">
-            <option value="">Todas as situações</option>
-          </select>
+          <label for="filter-status">Leitura</label>
+          <select id="filter-status"><option value="">Todas as situações</option></select>
         </div>
-
         <div class="catalog-filter-control">
           <label for="sort-books">Ordenar por</label>
           <select id="sort-books">
-            <option value="titulo">Título</option>
-            <option value="autor">Autor</option>
-            <option value="ano">Ano de publicação</option>
+            <option value="titulo">Título (A–Z)</option>
+            <option value="autor">Autor (A–Z)</option>
+            <option value="ano-desc">Ano (mais recente)</option>
+            <option value="ano-asc">Ano (mais antigo)</option>
           </select>
         </div>
-
-        <button id="clear-filters" class="secondary-button" type="button">Limpar filtros</button>
+        <button id="clear-filters" class="text-button" type="button">Limpar filtros <span aria-hidden="true">↺</span></button>
       </section>
 
       <div class="catalog-results__header">
-        <h2>Livros da biblioteca</h2>
+        <div><p class="section-eyebrow">Acervo</p><h2>Livros da biblioteca</h2></div>
         <p id="catalog-count" aria-live="polite">—</p>
       </div>
-
-      <section id="catalog-results" class="catalog-book-grid" aria-label="Resultados do catálogo">
-      </section>
+      <section id="catalog-results" class="catalog-book-grid" aria-label="Resultados do catálogo"></section>
     </section>
   </main>
 
   <dialog id="book-dialog" class="book-dialog">
     <div class="book-dialog__content">
-      <form method="dialog">
-        <button class="book-dialog__close" aria-label="Fechar detalhes">×</button>
-      </form>
+      <form method="dialog"><button class="book-dialog__close" aria-label="Fechar detalhes">×</button></form>
       <p class="section-eyebrow">Detalhes bibliográficos</p>
       <h2 id="book-dialog-title"></h2>
       <div id="book-dialog-fields" class="book-dialog__fields"></div>
@@ -90,7 +78,12 @@
   </dialog>
 
   <footer class="site-footer">
-    <p>Minha Estante — catálogo pessoal de livros.</p>
+    <div class="site-footer__inner">
+      <div><a class="site-footer__brand" href="index.html">Minha Estante</a><p>Uma biblioteca, muitas histórias.</p></div>
+      <nav class="footer-navigation" aria-label="Navegação do rodapé"><a href="index.html">Início</a><a href="estante.html">Estante</a><a href="catalogo.html">Catálogo</a></nav>
+      <span class="site-footer__ornament" aria-hidden="true">✦</span>
+    </div>
+    <div class="site-footer__bottom">Minha Estante <span>·</span> Biblioteca particular</div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

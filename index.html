@@ -3,105 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Minha Estante: um catálogo pessoal de livros.">
+  <meta name="theme-color" content="#292820">
+  <meta name="description" content="Minha Estante: uma biblioteca particular para organizar e revisitar boas histórias e ideias.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <title>Minha Estante</title>
+  <title>Minha Estante — Biblioteca particular</title>
 </head>
-<body>
+<body class="home-page">
   <header class="site-header" id="inicio">
     <a class="site-brand" href="index.html#inicio" aria-label="Minha Estante — início">
+      <span class="site-brand__mark" aria-hidden="true">M</span>
       <span class="site-brand__name">Minha Estante</span>
     </a>
     <nav class="main-navigation" aria-label="Navegação principal">
-      <ul>
-        <li><a href="index.html#inicio">Início</a></li>
-        <li><a href="estante.html">Estante</a></li>
-        <li><a href="catalogo.html">Catálogo</a></li>
-      </ul>
+      <a href="index.html#inicio" aria-current="page">Início</a>
+      <a href="estante.html">Estante</a>
+      <a href="catalogo.html">Catálogo</a>
     </nav>
   </header>
 
   <main>
-    <section class="bookshelf-section" aria-labelledby="bookshelf-title">
-      <header class="section-heading">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-hero__copy">
         <p class="section-eyebrow">Biblioteca particular</p>
-        <h1 id="bookshelf-title">Minha coleção</h1>
-        <p>Uma biblioteca, muitas histórias.</p>
-      </header>
+        <h1 id="home-title">Minha<br><em>coleção</em></h1>
+        <span class="ornamental-rule" aria-hidden="true"><span>✦</span></span>
+        <p class="home-hero__lead">Uma biblioteca, muitas histórias.</p>
+        <p class="home-hero__text">Um espaço para reunir livros, ideias e descobertas — e sempre encontrar um bom motivo para voltar às páginas.</p>
+        <form class="home-search" id="home-search-form" role="search">
+          <label for="home-search-input">O que vamos encontrar hoje?</label>
+          <div class="home-search__field">
+            <input id="home-search-input" name="q" type="search" placeholder="Título, autor ou assunto..." autocomplete="off">
+            <button type="submit" aria-label="Buscar no catálogo"><span>Buscar</span><span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+        <a class="inline-link" href="estante.html">Percorrer a estante <span aria-hidden="true">→</span></a>
+      </div>
 
-      <!-- Estante ilustrativa da página inicial. -->
-      <div class="bookshelf" role="img" aria-label="Estante ilustrativa com vários livros">
-        <div class="bookshelf__shelf">
-          <span class="book-spine book-spine--one"></span>
-          <span class="book-spine book-spine--two"></span>
-          <span class="book-spine book-spine--three"></span>
-          <span class="book-spine book-spine--four"></span>
-          <span class="book-spine book-spine--five"></span>
-          <span class="book-spine book-spine--six"></span>
-          <span class="book-spine book-spine--seven"></span>
-          <span class="book-spine book-spine--eight"></span>
-          <span class="book-spine book-spine--nine"></span>
-          <span class="book-spine book-spine--ten"></span>
+      <div class="home-hero__art">
+        <div class="bookshelf-plaque" aria-hidden="true">
+          <span class="bookshelf-plaque__small">Bibliotheca privata</span>
+          <span class="bookshelf-plaque__large">Ex libris</span>
+          <span class="bookshelf-plaque__ornament">✦</span>
         </div>
-        <div class="bookshelf__shelf">
-          <span class="book-spine book-spine--three"></span>
-          <span class="book-spine book-spine--five"></span>
-          <span class="book-spine book-spine--one"></span>
-          <span class="book-spine book-spine--eight"></span>
-          <span class="book-spine book-spine--four"></span>
-          <span class="book-spine book-spine--two"></span>
-          <span class="book-spine book-spine--six"></span>
-          <span class="book-spine book-spine--nine"></span>
-          <span class="book-spine book-spine--seven"></span>
+        <div class="bookshelf-frame">
+          <div id="home-bookshelf" class="home-bookshelf" aria-label="Uma seleção dinâmica de livros da coleção">
+            <div class="shelf-loading" role="status">Preparando sua estante...</div>
+          </div>
         </div>
-        <div class="bookshelf__shelf">
-          <span class="book-spine book-spine--four"></span>
-          <span class="book-spine book-spine--one"></span>
-          <span class="book-spine book-spine--seven"></span>
-          <span class="book-spine book-spine--three"></span>
-          <span class="book-spine book-spine--six"></span>
-          <span class="book-spine book-spine--ten"></span>
-          <span class="book-spine book-spine--two"></span>
-          <span class="book-spine book-spine--five"></span>
-          <span class="book-spine book-spine--eight"></span>
-          <span class="book-spine book-spine--nine"></span>
-        </div>
+        <p class="bookshelf-caption">Uma coleção que ganha novas páginas a cada visita.</p>
       </div>
     </section>
 
-    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
-      <header class="section-heading">
-        <p class="section-eyebrow">Acervo completo</p>
-        <h2 id="catalog-title">Catálogo</h2>
-        <p>Encontre um título, autor ou assunto.</p>
-      </header>
+    <section class="home-featured section-shell" aria-labelledby="featured-heading">
+      <div class="section-intro section-intro--left">
+        <p class="section-eyebrow">Uma pausa entre páginas</p>
+        <h2 id="featured-heading">Livro em destaque</h2>
+        <p>Uma obra escolhida entre os títulos da sua biblioteca.</p>
+      </div>
+      <div id="featured-book" class="featured-book">
+        <p class="quiet-message" role="status">Escolhendo um livro da coleção...</p>
+      </div>
+    </section>
 
-      <!-- Campo visual; a pesquisa será implementada em uma etapa posterior. -->
-      <form class="catalog-search" id="home-search-form" role="search">
-        <label for="home-search-input">Buscar no catálogo</label>
-        <div class="catalog-search__field">
-          <input id="home-search-input" name="q" type="search" placeholder="Digite o título, autor ou assunto...">
-          <button type="submit">Buscar</button>
+    <section class="home-invitation" aria-labelledby="invitation-title">
+      <div class="home-invitation__inner">
+        <p class="section-eyebrow">Entre, fique à vontade</p>
+        <h2 id="invitation-title">Toda biblioteca guarda um mundo.</h2>
+        <p>Explore os títulos por gênero ou consulte o catálogo para encontrar exatamente o que procura.</p>
+        <div class="home-invitation__actions">
+          <a class="button button--light" href="estante.html">Visitar a estante</a>
+          <a class="button button--outline-light" href="catalogo.html">Ver catálogo</a>
         </div>
-      </form>
+      </div>
     </section>
-
-    <section class="home-library-overview" aria-labelledby="home-library-title">
-      <p class="section-eyebrow">Seu acervo</p>
-      <h2 id="home-library-title">Uma coleção em constante construção</h2>
-      <p class="home-library-count"><strong id="home-book-count">—</strong> livros no catálogo</p>
-      <p id="home-library-message" class="home-library-message">Explore os livros e descubra sua coleção.</p>
-      <a class="primary-button home-library-link" href="estante.html">Acessar minha estante</a>
-    </section>
-
   </main>
 
   <footer class="site-footer">
-    <p>Minha Estante — catálogo pessoal de livros.</p>
+    <div class="site-footer__inner">
+      <div>
+        <a class="site-footer__brand" href="index.html">Minha Estante</a>
+        <p>Uma biblioteca, muitas histórias.</p>
+      </div>
+      <nav class="footer-navigation" aria-label="Navegação do rodapé">
+        <a href="index.html">Início</a>
+        <a href="estante.html">Estante</a>
+        <a href="catalogo.html">Catálogo</a>
+      </nav>
+      <span class="site-footer__ornament" aria-hidden="true">✦</span>
+    </div>
+    <div class="site-footer__bottom">Minha Estante <span>·</span> Biblioteca particular</div>
   </footer>
+
+  <dialog id="home-book-dialog" class="book-dialog">
+    <div class="book-dialog__content">
+      <form method="dialog"><button class="book-dialog__close" aria-label="Fechar detalhes">×</button></form>
+      <p class="section-eyebrow">Da sua coleção</p>
+      <h2 id="home-dialog-title"></h2>
+      <p id="home-dialog-author" class="book-dialog__author"></p>
+      <div id="home-dialog-fields" class="book-dialog__fields"></div>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript-message">Ative o JavaScript para visualizar os livros da sua coleção.</p></noscript>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="assets/js/supabase-client.js"></script>
   <script src="assets/js/index.js" defer></script>
