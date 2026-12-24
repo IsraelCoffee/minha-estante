@@ -1,0 +1,73 @@
+name: Sincronizar biblioteca do OneDrive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: minha-estante-library-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Ler Excel e atualizar Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar rclone
+        run: curl https://rclone.org/install.sh | sudo bash
+
+      - name: Restaurar configuração protegida do rclone
+        env:
+          RCLONE_CONFIG_B64: ${{ secrets.RCLONE_CONFIG_B64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$RCLONE_CONFIG_B64" || { echo "O segredo RCLONE_CONFIG_B64 não foi configurado."; exit 1; }
+          mkdir -p "$HOME/.config/rclone"
+          python - <<'PY'
+          import base64
+          import os
+          from pathlib import Path
+
+          encoded = os.environ["RCLONE_CONFIG_B64"].strip()
+          config = base64.b64decode(encoded, validate=True)
+          target = Path.home() / ".config" / "rclone" / "rclone.conf"
+          target.write_bytes(config)
+          target.chmod(0o600)
+          print("Configuração do rclone restaurada com segurança.")
+          PY
+
+      - name: Baixar planilha do OneDrive
+        shell: bash
+        run: |
+          set -euo pipefail
+          rclone copyto \
+            "onedrive:Área de Trabalho/Biblioteca_estruturada.xlsx" \
+            "$RUNNER_TEMP/Biblioteca_estruturada.xlsx" \
+            --log-level INFO
+          test -s "$RUNNER_TEMP/Biblioteca_estruturada.xlsx"
+
+      - name: Instalar dependências Python
+        run: python -m pip install -r requirements.txt
+
+      - name: Sincronizar livros com Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SUPABASE_OWNER_ID: ${{ secrets.SUPABASE_OWNER_ID }}
+          BIBLIOTECA_XLSX_PATH: ${{ runner.temp }}/Biblioteca_estruturada.xlsx
+        run: python scripts/sync_library.py
