@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acesse sua biblioteca pessoal na Minha Estante.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Entrar | Minha Estante</title>
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <a class="site-brand" href="index.html#inicio" aria-label="Minha Estante — início">
+      <span class="site-brand__name">Minha Estante</span>
+    </a>
+    <nav class="main-navigation" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html#inicio">Início</a></li>
+        <li><a href="estante.html">Estante</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="entrar.html" data-auth-link>Entrar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="auth-page">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <p class="section-eyebrow">Biblioteca particular</p>
+      <h1 id="auth-title">Acesse sua estante</h1>
+      <p class="auth-card__intro">Entre com o e-mail e a senha cadastrados na Minha Estante.</p>
+
+      <form id="login-form" class="auth-form">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="seu@email.com">
+
+        <label for="login-password">Senha</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Sua senha">
+
+        <button class="primary-button" type="submit">Entrar</button>
+        <p id="login-message" class="feedback-message" role="status" aria-live="polite" hidden></p>
+        <button id="recovery-button" class="text-button" type="button">Esqueci minha senha</button>
+        <p id="recovery-message" class="feedback-message" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <form id="update-password-form" class="auth-form" hidden>
+        <label for="new-password">Nova senha</label>
+        <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Pelo menos 8 caracteres">
+
+        <label for="confirm-password">Confirme a nova senha</label>
+        <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Repita a senha">
+
+        <button class="primary-button" type="submit">Salvar nova senha</button>
+        <p id="password-message" class="feedback-message" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Minha Estante — catálogo pessoal de livros.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-client.js"></script>
+  <script src="assets/js/auth.js" defer></script>
+</body>
+</html>
