@@ -18,15 +18,9 @@
     }
 
     if (!client) return;
-    const { data, error } = await client.auth.getSession();
-    if (error || !data.session) {
-      if (message) message.textContent = "Entre para consultar sua coleção e explorar os livros.";
-      return;
-    }
-
     const { count: total, error: queryError } = await client
-      .from("livros")
-      .select("id", { count: "exact", head: true });
+      .from("livros_publicos")
+      .select("titulo", { count: "exact", head: true });
 
     if (queryError) {
       if (message) message.textContent = "Não foi possível consultar sua coleção neste momento.";
@@ -34,6 +28,6 @@
     }
 
     if (count) count.textContent = String(total ?? 0);
-    if (message) message.textContent = "Seu acervo pessoal está conectado e atualizado.";
+    if (message) message.textContent = "Acervo público atualizado.";
   });
 })();
