@@ -23,7 +23,7 @@
       .select("titulo", { count: "exact", head: true });
 
     if (queryError) {
-      if (message) message.textContent = "Não foi possível consultar sua coleção neste momento.";
+      if (message) message.textContent = "Não foi possível carregar o acervo neste momento.";
       return;
     }
 
