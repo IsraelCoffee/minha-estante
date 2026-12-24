@@ -117,7 +117,7 @@
     try {
       const { data, error } = await client
         .from("livros_publicos")
-        .select("*")
+        .select("titulo,subtitulo,autor,editora,ano_publicacao,edicao,isbn,genero,subgenero,idioma,idioma_original,status_leitura,numero_paginas,pais_autor,capa_url")
         .order("titulo", { ascending: true });
 
       if (error) throw error;
