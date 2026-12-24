@@ -9,7 +9,18 @@
     if (!value) return null;
     try {
       const url = new URL(value);
-      return ["http:", "https:"].includes(url.protocol) ? url.href : null;
+      if (!["http:", "https:"].includes(url.protocol)) return null;
+
+      // As capas são substituídas mantendo o mesmo caminho no repositório.
+      // A versão na query evita que o navegador reutilize uma imagem antiga em cache.
+      if (
+        url.hostname === "raw.githubusercontent.com" &&
+        url.pathname.startsWith("/IsraelCoffee/acervo-minha-estante/main/livros/")
+      ) {
+        url.searchParams.set("v", "3c7f3bb");
+      }
+
+      return url.href;
     } catch { return null; }
   }
 
