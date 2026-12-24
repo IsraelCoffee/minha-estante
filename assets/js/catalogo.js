@@ -116,11 +116,8 @@
     const sort = byId("sort-books");
 
     try {
-      const session = await window.requireLibrarySession();
-      if (!session) return;
-
       const { data, error } = await client
-        .from("livros")
+        .from("livros_publicos")
         .select("*")
         .order("titulo", { ascending: true });
 
