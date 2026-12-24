@@ -16,7 +16,6 @@
       book.status_leitura
     ].filter(Boolean).join(" · ");
     byId("shelf-dialog-metadata").textContent = metadata;
-    byId("shelf-dialog-notes").textContent = book.observacoes || "";
     if (typeof dialog.showModal === "function") dialog.showModal();
   }
 
@@ -43,7 +42,7 @@
     try {
       const { data, error } = await client
         .from("livros_publicos")
-        .select("*")
+        .select("titulo,subtitulo,autor,editora,ano_publicacao,edicao,isbn,genero,subgenero,idioma,idioma_original,status_leitura,numero_paginas,pais_autor,capa_url")
         .order("genero", { ascending: true })
         .order("titulo", { ascending: true });
 
