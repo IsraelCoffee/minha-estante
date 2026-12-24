@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Minha Estante: um catálogo pessoal de livros."
+  >
+  <title>Minha Estante</title>
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <a class="site-brand" href="#inicio" aria-label="Minha Estante — início">
+      <span class="site-brand__name">Minha Estante</span>
+    </a>
+
+    <nav class="main-navigation" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#estante">Estante</a></li>
+        <li><a href="#generos">Gêneros</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bookshelf-section" id="estante" aria-labelledby="bookshelf-title">
+      <header class="section-heading">
+        <p class="section-eyebrow">Biblioteca particular</p>
+        <h1 id="bookshelf-title">Minha coleção</h1>
+        <p>Uma biblioteca, muitas histórias.</p>
+      </header>
+
+      <!-- Estante ilustrativa: os livros abaixo são apenas elementos visuais. -->
+      <div class="bookshelf" role="img" aria-label="Ilustração de uma estante com livros">
+        <div class="bookshelf__shelf">
+          <span class="book-spine book-spine--one"></span>
+          <span class="book-spine book-spine--two"></span>
+          <span class="book-spine book-spine--three"></span>
+          <span class="book-spine book-spine--four"></span>
+          <span class="book-spine book-spine--five"></span>
+          <span class="book-spine book-spine--six"></span>
+          <span class="book-spine book-spine--seven"></span>
+          <span class="book-spine book-spine--eight"></span>
+          <span class="book-spine book-spine--nine"></span>
+          <span class="book-spine book-spine--ten"></span>
+        </div>
+
+        <div class="bookshelf__shelf">
+          <span class="book-spine book-spine--three"></span>
+          <span class="book-spine book-spine--five"></span>
+          <span class="book-spine book-spine--one"></span>
+          <span class="book-spine book-spine--eight"></span>
+          <span class="book-spine book-spine--four"></span>
+          <span class="book-spine book-spine--two"></span>
+          <span class="book-spine book-spine--six"></span>
+          <span class="book-spine book-spine--nine"></span>
+          <span class="book-spine book-spine--seven"></span>
+        </div>
+
+        <div class="bookshelf__shelf">
+          <span class="book-spine book-spine--four"></span>
+          <span class="book-spine book-spine--one"></span>
+          <span class="book-spine book-spine--seven"></span>
+          <span class="book-spine book-spine--three"></span>
+          <span class="book-spine book-spine--six"></span>
+          <span class="book-spine book-spine--ten"></span>
+          <span class="book-spine book-spine--two"></span>
+          <span class="book-spine book-spine--five"></span>
+          <span class="book-spine book-spine--eight"></span>
+          <span class="book-spine book-spine--nine"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="genres-section" id="generos" aria-labelledby="genres-title">
+      <header class="section-heading">
+        <p class="section-eyebrow">Explore a coleção</p>
+        <h2 id="genres-title">Gêneros e subgêneros</h2>
+      </header>
+
+      <!-- Categorias de exemplo, ainda sem filtros ou ações. -->
+      <div class="genre-list">
+        <article class="genre">
+          <h3>Literatura</h3>
+          <ul>
+            <li>Romance</li>
+            <li>Contos</li>
+            <li>Poesia</li>
+          </ul>
+        </article>
+
+        <article class="genre">
+          <h3>História</h3>
+          <ul>
+            <li>Antiga</li>
+            <li>Medieval</li>
+            <li>Moderna</li>
+          </ul>
+        </article>
+
+        <article class="genre">
+          <h3>Filosofia</h3>
+          <ul>
+            <li>Antiga</li>
+            <li>Medieval</li>
+            <li>Moderna</li>
+          </ul>
+        </article>
+
+        <article class="genre">
+          <h3>Aventura</h3>
+          <ul>
+            <li>Exploração</li>
+            <li>Viagens</li>
+            <li>Marítima</li>
+          </ul>
+        </article>
+
+        <article class="genre">
+          <h3>Economia</h3>
+          <ul>
+            <li>Microeconomia</li>
+            <li>Macroeconomia</li>
+            <li>História do pensamento econômico</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+      <header class="section-heading">
+        <p class="section-eyebrow">Acervo completo</p>
+        <h2 id="catalog-title">Catálogo</h2>
+        <p>Encontre um título, autor ou assunto.</p>
+      </header>
+
+      <!-- Campo visual; a pesquisa será implementada em uma etapa posterior. -->
+      <form class="catalog-search" role="search">
+        <label for="catalog-search-input">Buscar no catálogo</label>
+        <div class="catalog-search__field">
+          <input
+            id="catalog-search-input"
+            name="q"
+            type="search"
+            placeholder="Digite o título, autor ou assunto..."
+          >
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Minha Estante — catálogo pessoal de livros.</p>
+  </footer>
+</body>
+</html>
